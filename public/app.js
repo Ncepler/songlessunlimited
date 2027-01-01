@@ -191,10 +191,16 @@ function renderAction() {
 
 /* ---------- search ---------- */
 
+let indexed = 0; // how many lists the index was built from
 async function ensureIndex() {
-  if (index.length) return;
-  const all = await Promise.all(CATEGORIES.map(([slug]) => loadList(slug)));
-  index = buildIndex(all);
+  if (indexed === CATEGORIES.length) return;
+  // One list failing to load must not take search down with it.
+  const results = await Promise.allSettled(CATEGORIES.map(([slug]) => loadList(slug)));
+  const loaded = results.filter((r) => r.status === 'fulfilled').map((r) => r.value);
+  if (loaded.length === indexed) return;
+  indexed = loaded.length;
+  index = buildIndex(loaded);
+  if (indexed < CATEGORIES.length) $('status').textContent = 'Some songs are missing from search. Reload to fix.';
 }
 
 function closeMatches() {
