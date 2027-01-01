@@ -32,6 +32,8 @@ let source = null; // currently playing node
 let token = 0;     // bumps on every round change, to drop stale async work
 let audio;
 
+// iPhones mute web audio when the ring switch is on silent unless the page says it is playing media.
+if (navigator.audioSession) navigator.audioSession.type = 'playback';
 const context = () => (audio ??= new (window.AudioContext || window.webkitAudioContext)());
 
 /* ---------- audio ---------- */
@@ -71,6 +73,10 @@ async function play(seconds) {
     node.onended = () => { if (source === node) stop(); };
     node.start(0, start, seconds ?? buffer.duration);
     source = node;
+    $('status').textContent = '';
+    setTimeout(() => {
+      if (mine === token && ctx.state !== 'running') $('status').textContent = 'Your browser blocked the sound. Tap play again, or reload the page.';
+    }, 500);
     $('disc').classList.add('spinning');
     document.body.classList.add('playing');
   } catch {
