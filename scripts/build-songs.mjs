@@ -3,7 +3,7 @@
 import { writeFile } from 'node:fs/promises';
 import { songKey, artistKey } from '../public/text.js';
 
-const PER_LIST = 1000;
+const PER_LIST = 300;
 const MIN_RANK = 250_000; // Deezer popularity; screens out self-promoted obscurities
 const CATEGORIES = {
   'top-hits': ['greatest hits of all time', 'all time hits', 'best songs ever', '70s hits', '80s hits', '90s hits', '2000s hits', '2010s hits', 'top hits 2020s', 'classic hits', 'throwback hits', 'karaoke classics'],

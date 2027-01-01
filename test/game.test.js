@@ -40,11 +40,11 @@ test('stats track streaks and the winning try', () => {
   assert.match(shareText('Pop', [{ result: 'right' }], 'u'), /from 0\.1s\n🟢····/);
 });
 
-test('every category has 1,000 distinct songs', async () => {
+test('every category has 300 distinct songs', async () => {
   for (const [slug] of CATEGORIES) {
     const songs = (await import(`../public/songs/${slug}.js`)).default.map(toSong);
-    assert.equal(songs.length, 1000, slug);
-    assert.equal(new Set(songs.map((s) => s.key)).size, 1000, slug);
+    assert.equal(songs.length, 300, slug);
+    assert.equal(new Set(songs.map((s) => s.key)).size, 300, slug);
     assert.ok(songs.every((s) => Number.isInteger(s.id) && s.title && s.artist), slug);
   }
 });
