@@ -301,6 +301,14 @@ $('form').addEventListener('submit', (e) => {
 
 /* ---------- buttons ---------- */
 
+// Tab skips while a round is open. Shift+Tab still moves between controls.
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (document.querySelector('dialog[open]') || !answer || outcome(slot.tries)) return;
+  e.preventDefault();
+  if (!e.repeat) addTry({ result: 'skip' });
+});
+
 $('play').addEventListener('click', () => play(outcome(slot.tries) ? undefined : LENGTHS[slot.tries.length]));
 $('replay').addEventListener('click', () => play());
 $('next').addEventListener('click', () => newRound());
