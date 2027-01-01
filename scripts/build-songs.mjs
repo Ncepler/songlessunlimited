@@ -10,6 +10,7 @@ const CATEGORIES = {
   pop: ['pop classics', 'pop all time hits', 'best pop songs ever', '80s pop', '90s pop', '2000s pop', '2010s pop', 'pop hits', 'pop anthems', 'teen pop throwback'],
   rock: ['rock classics', 'classic rock', 'rock anthems', 'best rock songs ever', '70s rock', '80s rock', '90s rock', '2000s rock', 'alternative rock classics', 'grunge classics', 'hard rock classics', 'indie rock anthems'],
   'hip-hop': ['hip hop classics', 'rap classics', 'best hip hop songs ever', '90s hip hop', '2000s hip hop', '2010s hip hop', 'old school hip hop', 'rap hits', 'hip hop anthems', 'trap hits', 'us rap hits'],
+  musicals: ['the greatest showman', 'musicals', 'best musical songs', 'broadway hits', 'broadway musicals', 'movie musicals', 'disney songs', 'disney hits', 'hamilton', 'high school musical', 'west end musicals', 'musical theatre', 'show tunes', 'encanto frozen moana', 'grease mamma mia'],
   edm: ['edm classics', 'edm anthems', 'best edm songs ever', 'dance classics', 'festival anthems', 'electro house classics', '2010s edm', '90s dance', 'house classics', 'trance classics', 'edm hits', 'dubstep classics', 'edm bangers', 'electronic dance hits', 'tomorrowland classics', 'progressive house anthems', 'eurodance 90s', 'club classics 2000s'],
 };
 const PLAYLISTS_PER_QUERY = 20;
@@ -43,7 +44,9 @@ async function findPlayable({ title, artist }) {
     .sort((a, b) => b.rank - a.rank)[0]?.id ?? null;
 }
 
-for (const [name, queries] of Object.entries(CATEGORIES)) {
+// Name categories to rebuild only those: node scripts/build-songs.mjs musicals
+const only = process.argv.slice(2);
+for (const [name, queries] of Object.entries(CATEGORIES).filter(([n]) => !only.length || only.includes(n))) {
   const playlists = new Set();
   for (const q of queries) {
     const res = await get(`https://api.deezer.com/search/playlist?q=${encodeURIComponent(q)}&limit=40`);

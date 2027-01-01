@@ -282,7 +282,7 @@ $('query').addEventListener('keydown', (e) => {
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
   if (!slot || !answer) return;
-  if (picked) addTry({ result: judge(picked, answer), title: picked.title, artist: picked.artist });
+  if (picked) addTry({ result: judge(picked, answer, saved.category === 'musicals'), title: picked.title, artist: picked.artist });
   // Typed text that was never picked is not silently spent as a skip.
   else if ($('query').value.trim() && document.activeElement === $('query')) $('status').textContent = 'Pick a song from the list first.';
   else addTry({ result: 'skip' });

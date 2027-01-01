@@ -10,6 +10,12 @@ test('judges right song, right artist and wrong', () => {
   assert.equal(judge(toSong([4, 'Some Song', 'Someone Else']), a), 'wrong');
 });
 
+test('in musicals any recording of the song counts', () => {
+  const cover = toSong([5, 'Some Song', 'Someone Else']);
+  assert.equal(judge(cover, a, true), 'right');
+  assert.equal(judge(cover, a), 'wrong');
+});
+
 test('a round ends on a correct guess or after the last try', () => {
   assert.equal(outcome([{ result: 'skip' }]), null);
   assert.equal(outcome([{ result: 'skip' }, { result: 'right' }]), 'won');

@@ -3,13 +3,15 @@ import { fold, songKey, artistKey } from './text.js';
 
 export const LENGTHS = [0.1, 0.5, 2, 8, 15]; // seconds unlocked on each try
 export const CATEGORIES = [
-  ['top-hits', 'Top Hits'], ['pop', 'Pop'], ['rock', 'Rock'], ['hip-hop', 'Hip Hop'], ['edm', 'EDM'],
+  ['top-hits', 'Top Hits'], ['pop', 'Pop'], ['rock', 'Rock'], ['hip-hop', 'Hip Hop'], ['edm', 'EDM'], ['musicals', 'Musicals'],
 ];
 
 export const toSong = ([id, title, artist]) => ({ id, title, artist, key: songKey(title, artist) });
 
-export function judge(guess, answer) {
-  if (guess.key === answer.key) return 'right';
+// anyRecording: show songs have film, stage and cover versions, so the title alone is enough.
+export function judge(guess, answer, anyRecording = false) {
+  const title = (song) => song.key.split('|')[0];
+  if (guess.key === answer.key || (anyRecording && title(guess) === title(answer))) return 'right';
   return artistKey(guess.artist) === artistKey(answer.artist) ? 'artist' : 'wrong';
 }
 
