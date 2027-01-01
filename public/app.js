@@ -201,9 +201,20 @@ function render() {
     $('result').className = done;
     $('answer').textContent = answer.title;
     $('by').textContent = answer.artist;
+    showSource(answer);
     $('link').href = `https://www.deezer.com/track/${answer.id}`;
     $('share').textContent = 'Share';
   }
+}
+
+// Musicals only, and only once the round is over, so it is never a hint.
+async function showSource(song) {
+  $('from').hidden = true;
+  if (saved.category !== 'musicals') return;
+  const shows = (await import('./songs/shows.js').catch(() => null))?.default;
+  if (song !== answer || !shows?.[song.key]) return;
+  $('from').textContent = `From ${shows[song.key]}`;
+  $('from').hidden = false;
 }
 
 function renderAction() {

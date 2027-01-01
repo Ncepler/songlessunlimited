@@ -66,6 +66,7 @@ main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap:
 #result h2 { font-size: 1.6rem; margin: 0; }
 #result p { margin: 0 0 .4rem; }
 .verdict { color: var(--muted); }
+#from { font-weight: 600; }
 .result-buttons { margin-top: 1rem; }
 a { color: var(--accent); }
 footer { color: var(--muted); font-size: .85rem; padding: 2rem 0; }

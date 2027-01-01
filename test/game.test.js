@@ -62,3 +62,9 @@ test('every song can be found by its own title and artist', async () => {
   const missed = lists.flat().filter((s) => !search(index, `${s.title} ${s.artist}`).some((m) => m.key === s.key));
   assert.deepEqual(missed, []);
 });
+
+test('every musicals song names its show', async () => {
+  const shows = (await import('../public/songs/shows.js')).default;
+  const songs = (await import('../public/songs/musicals.js')).default.map(toSong);
+  assert.deepEqual(songs.filter((s) => !shows[s.key]), []);
+});
