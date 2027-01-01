@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Needle Drop — unlimited guess-the-song</title>
+  <meta name="description" content="Name the song from a split-second drop. Unlimited rounds.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Needle<span>Drop</span></h1>
+    <div class="head-buttons">
+      <button type="button" data-open="help">How it works</button>
+      <button type="button" data-open="stats">My stats</button>
+    </div>
+  </header>
+
+  <nav id="crates" aria-label="Category"></nav>
+
+  <main>
+    <section class="deck">
+      <div class="platter">
+        <div class="disc" id="disc"></div>
+        <button type="button" id="play" aria-label="Play the clip" disabled><span class="icon"></span></button>
+      </div>
+      <p class="length"><strong id="seconds">0.1</strong> seconds unlocked</p>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <p class="status" id="status" role="status"></p>
+    </section>
+
+    <section class="sleeve">
+      <ol id="tries" aria-label="Your tries"></ol>
+      <form id="form" autocomplete="off">
+        <div class="combo">
+          <input id="query" type="text" placeholder="Name that tune…" aria-label="Search for a song" role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list">
+          <ul id="matches" role="listbox" hidden></ul>
+        </div>
+        <button type="submit" id="action">Skip</button>
+      </form>
+
+      <div id="result" hidden>
+        <p class="verdict" id="verdict"></p>
+        <h2 id="answer"></h2>
+        <p id="by"></p>
+        <a id="link" target="_blank" rel="noopener">Full song on Deezer</a>
+        <div class="result-buttons">
+          <button type="button" id="replay">Hear the preview</button>
+          <button type="button" id="share">Share</button>
+          <button type="button" id="next" class="primary">Next record</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Song previews from <a href="https://www.deezer.com" target="_blank" rel="noopener">Deezer</a>.</footer>
+
+  <dialog id="help">
+    <h2>How it works</h2>
+    <p>Drop the needle and name the song. You get five tries. Each miss or skip lets the record run longer: 0.1, 0.5, 2, 8, then 15 seconds.</p>
+    <ul class="key">
+      <li class="right">Spot on</li>
+      <li class="artist">Right artist, different song</li>
+      <li class="wrong">Neither</li>
+    </ul>
+    <p>Clips come from each song's 30-second preview, so they may not be the opening bars. Rounds never run out.</p>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+
+  <dialog id="stats">
+    <h2>My stats <small id="stats-cat"></small></h2>
+    <dl id="numbers"></dl>
+    <div id="bars"></div>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
