@@ -20,12 +20,18 @@ export function outcome(tries) {
 }
 
 export function buildIndex(lists) {
-  const seen = new Map();
+  const rows = new Map();
   const longest = Math.max(0, ...lists.map((l) => l.length));
   for (let i = 0; i < longest; i++) {
-    for (const song of lists.map((l) => l[i])) if (song && !seen.has(song.key)) seen.set(song.key, song);
+    for (const song of lists.map((l) => l[i])) {
+      if (!song) continue;
+      const row = rows.get(song.key) ?? { song, title: fold(song.title), artist: fold(song.artist), all: '' };
+      // Lists can spell one song differently; any of the spellings should find it.
+      row.all += ` ${fold(song.title)} ${fold(song.artist)}`;
+      rows.set(song.key, row);
+    }
   }
-  return [...seen.values()].map((song) => ({ song, title: fold(song.title), artist: fold(song.artist) }));
+  return [...rows.values()];
 }
 
 export function search(index, query, limit = 8) {
@@ -34,9 +40,8 @@ export function search(index, query, limit = 8) {
   const words = q.split(' ');
   const hits = [];
   for (const row of index) {
-    const all = `${row.title} ${row.artist}`;
-    if (!words.every((w) => all.includes(w))) continue;
-    const score = row.title === q ? 0 : row.title.startsWith(q) ? 1 : row.artist.startsWith(q) ? 2 : ` ${all}`.includes(` ${q}`) ? 3 : 4;
+    if (!words.every((w) => row.all.includes(w))) continue;
+    const score = row.title === q ? 0 : row.title.startsWith(q) ? 1 : row.artist.startsWith(q) ? 2 : row.all.includes(` ${q}`) ? 3 : 4;
     hits.push({ score, row });
   }
   // equal scores keep index order, which is roughly most popular first

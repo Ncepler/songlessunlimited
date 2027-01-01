@@ -48,3 +48,11 @@ test('every category has 1,000 distinct songs', async () => {
     assert.ok(songs.every((s) => Number.isInteger(s.id) && s.title && s.artist), slug);
   }
 });
+
+test('every song can be found by its own title and artist', async () => {
+  const lists = [];
+  for (const [slug] of CATEGORIES) lists.push((await import(`../public/songs/${slug}.js`)).default.map(toSong));
+  const index = buildIndex(lists);
+  const missed = lists.flat().filter((s) => !search(index, `${s.title} ${s.artist}`).some((m) => m.key === s.key));
+  assert.deepEqual(missed, []);
+});
