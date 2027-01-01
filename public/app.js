@@ -38,6 +38,23 @@ const context = () => (audio ??= new (window.AudioContext || window.webkitAudioC
 
 /* ---------- audio ---------- */
 
+// Phones can leave audio dead after you switch apps, so it is rebuilt on the next tap.
+let stale = false;
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) return;
+  stop();
+  stale = true;
+});
+
+function freshContext() {
+  if (audio && (stale || audio.state === 'interrupted' || audio.state === 'closed')) {
+    audio.close().catch(() => {});
+    audio = undefined;
+  }
+  stale = false;
+  return context();
+}
+
 async function fetchClip(id) {
   const meta = await fetch(`/api/preview?id=${id}`);
   if (!meta.ok) throw Object.assign(new Error('preview'), { status: meta.status });
@@ -60,8 +77,8 @@ function stop() {
 
 async function play(seconds) {
   const mine = token;
-  const ctx = context();
-  ctx.resume(); // must be called from the click itself on iOS
+  const ctx = freshContext(); // created and resumed inside the click, as iOS requires
+  ctx.resume();
   if (source) return stop();
   try {
     const { buffer, start } = await clip;
